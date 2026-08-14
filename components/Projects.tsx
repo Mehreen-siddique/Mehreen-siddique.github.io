@@ -1,12 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { ExternalLink } from 'lucide-react'
 import FaceMeshCanvas from './project-canvases/FaceMeshCanvas'
 import PoseSkeletonCanvas from './project-canvases/PoseSkeletonCanvas'
 import VectorCloudCanvas from './project-canvases/VectorCloudCanvas'
 import TextParticleSystemCanvas from './project-canvases/TextParticleSystemCanvas'
 import BoundingBoxCanvas from './project-canvases/BoundingBoxCanvas'
 import WaveGridCanvas from './project-canvases/WaveGridCanvas'
+import BarChartCanvas from './project-canvases/BarChartCanvas'
 
 const projects = [
   {
@@ -14,36 +16,42 @@ const projects = [
     description: 'Edge Inference',
     tech: ['PyTorch', 'ONNX', 'OpenCV', 'MobileNet'],
     canvas: <FaceMeshCanvas />,
+    demoUrl: null,
   },
   {
     title: 'Goal Play',
     description: 'AI Gamified Fitness App',
     tech: ['MediaPipe', 'TensorFlow.js', 'React Native'],
     canvas: <PoseSkeletonCanvas />,
+    demoUrl: null,
   },
   {
     title: 'PK Legal Assistant',
     description: 'RAG Chatbot',
     tech: ['LangChain', 'OpenAI', 'Pinecone', 'FastAPI'],
     canvas: <VectorCloudCanvas />,
+    demoUrl: 'https://huggingface.co/spaces/Mehreen44/PK_LegalAssitant',
   },
   {
     title: 'Roman Urdu Sentiment Classifier',
     description: 'ML Suite',
     tech: ['BERT', 'Hugging Face', 'Scikit-learn'],
     canvas: <TextParticleSystemCanvas />,
+    demoUrl: 'https://huggingface.co/spaces/Mehreen44/Roman_Urdu_app',
   },
   {
     title: 'Fruit Image Classification',
     description: 'CNN',
     tech: ['TensorFlow', 'Keras', 'ResNet50'],
     canvas: <BoundingBoxCanvas />,
+    demoUrl: null,
   },
   {
-    title: 'Bike Sharing Demand Forecasting',
-    description: 'Kaggle Top 30%',
-    tech: ['XGBoost', 'Pandas', 'Time Series'],
-    canvas: <WaveGridCanvas />,
+    title: 'Health Insurance Predictor',
+    description: 'ML Regression',
+    tech: ['Scikit-learn', 'Pandas', 'XGBoost'],
+    canvas: <BarChartCanvas />,
+    demoUrl: 'https://huggingface.co/spaces/Mehreen44/health-insurance-predictor',
   },
 ]
 
@@ -120,7 +128,7 @@ export default function Projects() {
                     {project.description}
                   </p>
                   
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
@@ -130,6 +138,21 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
+
+                  {/* Live Demo Button */}
+                  {project.demoUrl && (
+                    <motion.a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-primary-accent/20 text-primary-accent border border-primary-accent/50 rounded-lg text-sm font-medium hover:bg-primary-accent/30 transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink size={14} />
+                    </motion.a>
+                  )}
                 </div>
               </div>
             </motion.div>

@@ -54,6 +54,15 @@ export default function Navbar() {
                 {item.name}
               </motion.a>
             ))}
+            <motion.a
+              href="/Mehreen_Siddique_AI_Engineer.pdf"
+              download="Mehreen_Siddique_AI_Engineer.pdf"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-4 py-2 bg-primary-accent/20 text-primary-accent border border-primary-accent/50 rounded-lg text-sm font-medium hover:bg-primary-accent/30 transition-colors"
+            >
+              Resume
+            </motion.a>
           </div>
 
           {/* Mobile Menu Button */}

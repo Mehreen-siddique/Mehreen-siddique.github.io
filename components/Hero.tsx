@@ -48,14 +48,16 @@ export default function Hero() {
             transition={{ delay: 0.8 }}
             className="flex flex-wrap gap-4 mb-8"
           >
-            <motion.button
+            <motion.a
+              href="/Mehreen_Siddique_AI_Engineer.pdf"
+              download="Mehreen_Siddique_AI_Engineer.pdf"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-3 bg-primary-accent text-background font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2"
             >
               <Download size={20} />
               Download Resume
-            </motion.button>
+            </motion.a>
             
             <motion.a
               href="#projects"

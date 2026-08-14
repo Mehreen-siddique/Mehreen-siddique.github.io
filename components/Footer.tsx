@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, MapPin, Circle } from 'lucide-react'
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear()
+
   return (
     <footer className="border-t border-grid-dark/30 bg-background/80 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -92,7 +94,7 @@ export default function Footer() {
           className="pt-8 border-t border-grid-dark/30 flex flex-col md:flex-row justify-between items-center gap-4"
         >
           <p className="text-grid-light text-sm">
-            © 2024 Mehreen Siddique. All rights reserved.
+            © {currentYear} Mehreen Siddique. All rights reserved.
           </p>
           <p className="text-grid-light/60 text-sm">
             Built with Next.js, Tailwind CSS, Framer Motion & Three.js
