@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Github } from 'lucide-react'
 import FaceMeshCanvas from './project-canvases/FaceMeshCanvas'
 import PoseSkeletonCanvas from './project-canvases/PoseSkeletonCanvas'
 import VectorCloudCanvas from './project-canvases/VectorCloudCanvas'
@@ -17,6 +17,7 @@ const projects = [
     tech: ['PyTorch', 'ONNX', 'OpenCV', 'MobileNet'],
     canvas: <FaceMeshCanvas />,
     demoUrl: null,
+    repoUrl: 'https://github.com/Mehreen-siddique/FaceSwapper',
   },
   {
     title: 'Goal Play',
@@ -24,6 +25,7 @@ const projects = [
     tech: ['MediaPipe', 'TensorFlow.js', 'React Native'],
     canvas: <PoseSkeletonCanvas />,
     demoUrl: null,
+    repoUrl: 'https://github.com/Mehreen-siddique/GoalPlay',
   },
   {
     title: 'PK Legal Assistant',
@@ -31,6 +33,7 @@ const projects = [
     tech: ['LangChain', 'OpenAI', 'Pinecone', 'FastAPI'],
     canvas: <VectorCloudCanvas />,
     demoUrl: 'https://huggingface.co/spaces/Mehreen44/PK_LegalAssitant',
+    repoUrl: null,
   },
   {
     title: 'Roman Urdu Sentiment Classifier',
@@ -38,6 +41,7 @@ const projects = [
     tech: ['BERT', 'Hugging Face', 'Scikit-learn'],
     canvas: <TextParticleSystemCanvas />,
     demoUrl: 'https://huggingface.co/spaces/Mehreen44/Roman_Urdu_app',
+    repoUrl: null,
   },
   {
     title: 'Fruit Image Classification',
@@ -45,6 +49,7 @@ const projects = [
     tech: ['TensorFlow', 'Keras', 'ResNet50'],
     canvas: <BoundingBoxCanvas />,
     demoUrl: null,
+    repoUrl: 'https://github.com/Mehreen-siddique/ImageClassification',
   },
   {
     title: 'Health Insurance Predictor',
@@ -52,6 +57,7 @@ const projects = [
     tech: ['Scikit-learn', 'Pandas', 'XGBoost'],
     canvas: <BarChartCanvas />,
     demoUrl: 'https://huggingface.co/spaces/Mehreen44/health-insurance-predictor',
+    repoUrl: null,
   },
 ]
 
@@ -139,20 +145,35 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {/* Live Demo Button */}
-                  {project.demoUrl && (
-                    <motion.a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-primary-accent/20 text-primary-accent border border-primary-accent/50 rounded-lg text-sm font-medium hover:bg-primary-accent/30 transition-colors"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={14} />
-                    </motion.a>
-                  )}
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.demoUrl && (
+                      <motion.a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-primary-accent/20 text-primary-accent border border-primary-accent/50 rounded-lg text-sm font-medium hover:bg-primary-accent/30 transition-colors"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink size={14} />
+                      </motion.a>
+                    )}
+                    {project.repoUrl && (
+                      <motion.a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-secondary-accent/20 text-secondary-accent border border-secondary-accent/50 rounded-lg text-sm font-medium hover:bg-secondary-accent/30 transition-colors"
+                      >
+                        <span>Code</span>
+                        <Github size={14} />
+                      </motion.a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>

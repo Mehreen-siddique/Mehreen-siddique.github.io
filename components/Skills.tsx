@@ -37,12 +37,13 @@ const skillsData = {
     { name: 'Facial Recognition', level: 'Advanced' },
   ],
   'Deployment/Tools': [
-    { name: 'Docker', level: 'Advanced' },
-    { name: 'Kubernetes', level: 'Intermediate' },
-    { name: 'AWS/GCP', level: 'Advanced' },
     { name: 'FastAPI', level: 'Advanced' },
-    { name: 'MLflow', level: 'Intermediate' },
-    { name: 'Git/CI/CD', level: 'Expert' },
+    { name: 'Streamlit', level: 'Advanced' },
+    { name: 'HuggingFace Spaces', level: 'Advanced' },
+    { name: 'Firebase', level: 'Advanced' },
+    { name: 'Git/GitHub', level: 'Expert' },
+    { name: 'Flutter', level: 'Advanced' },
+    { name: 'TensorFlow Lite', level: 'Intermediate' },
   ],
 }
 
